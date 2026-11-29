@@ -45,7 +45,7 @@ void interface::imgui_init() {
 	ImGui_ImplGlfw_InitForOpenGL(this->display_window, true);
 	ImGui_ImplOpenGL3_Init();
 
-	//ImFont* def_font = io.Fonts->AddFontFromFileTTF("assets/fonts/CascadiaCode-jEZzj.ttf", 20.0f);
+	ImFont* def_font = io.Fonts->AddFontFromFileTTF("assets/fonts/CascadiaCode-jEZzj.ttf", 20.0f);
 }
 
 void interface::load_element_render_func(void(*func)(void)) {
