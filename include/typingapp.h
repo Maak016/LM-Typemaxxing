@@ -3,6 +3,16 @@
 #include "includes.h"
 #include "util.h"
 
+class defaults {
+public:
+	enum correctness_vals {
+		WRONG,
+		CORRECT,
+		NEUTRAL,
+	};
+
+};
+
 class glfw_input_wrapper {
 private:
 	static int latest_keystroke;
@@ -110,7 +120,7 @@ public:
 
 	void update();
 
-	bool is_input_at_char_correct(int word_index, int char_index);
+	int is_input_at_char_correct(int word_index, int char_index);
 private:
 	bool is_typing_done();
 

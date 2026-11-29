@@ -57,11 +57,18 @@ void governor::gui_element_func() {
 
 		ImGui::SameLine(0.0f, interface::defaults::spacing_between_words);
 	}
+
+	ImGui::NewLine();
+	ImGui::NewLine();
+
+	ImGui::Text("Press SPACE to start typing");
 }
 
 void governor::gui_render_word(int word_index) {
 	int num_chars_in_word = core_api_objects.ref_str_object.get_num_char_of_nth_word(word_index);
 	int word_start_idx = core_api_objects.ref_str_object.get_index_of_nth_word(word_index);
+
+	if (word_start_idx == 0) return;
 
 	for (int i = 0; i < num_chars_in_word; i++) {
 		int correctness = core_api_objects.input_checker_object.is_input_at_char_correct(word_index, i);
@@ -77,12 +84,9 @@ void governor::gui_render_word(int word_index) {
 }
 
 void governor::pick_char_color(int correctness) {
-	if (correctness) {
-		ImGui::PushStyleColor(ImGuiCol_Text, interface::defaults::color_correct);
-	}
-	else {
-		ImGui::PushStyleColor(ImGuiCol_Text, interface::defaults::color_wrong);
-	}
+	if (correctness < interface::defaults::WRONG || correctness > interface::defaults::NEUTRAL) return;
+
+	ImGui::PushStyleColor(ImGuiCol_Text, interface::defaults::text_colors[correctness]);
 }
 
 std::string governor::get_text_content(int word_offset, int char_idx) {

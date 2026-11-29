@@ -1,7 +1,4 @@
-﻿  governor.cpp
-  main.cpp
-  ui.cpp
-C:\Personal\Visual Studio projects\typing_practice_app\typing_practice_app\src\ui.cpp(78,68): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
-C:\Personal\Visual Studio projects\typing_practice_app\typing_practice_app\src\ui.cpp(78,44): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
-  Generating Code...
+﻿  ui.cpp
+C:\Personal\Visual Studio projects\typing_practice_app\typing_practice_app\src\ui.cpp(82,68): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+C:\Personal\Visual Studio projects\typing_practice_app\typing_practice_app\src\ui.cpp(82,44): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
   typing_practice_app.vcxproj -> C:\Personal\Visual Studio projects\typing_practice_app\x64\Debug\typing_practice_app.exe
