@@ -1,5 +1,18 @@
 #include "ui.h"
 
+int interface::defaults::window_height = 720;
+int interface::defaults::window_width = 1280;
+
+ImVec4 color_correct = ImVec4(0.0f, 1.0f, 0.0f, 1.0f);
+ImVec4 color_wrong = ImVec4(1.0f, 0.0f, 0.0f, 1.0f);
+ImVec4 color_neutral = ImVec4(1.0f, 1.0f, 1.0f, 1.0f);
+
+ImVec4 interface::defaults::text_colors[3] = { color_wrong, color_correct, color_neutral };
+
+float interface::defaults::spacing_between_chars = 1.0f;
+float interface::defaults::spacing_between_words = 15.0f;
+
+
 void interface::init() {
 	opengl_glfw_init();
 	imgui_init();
@@ -31,6 +44,8 @@ void interface::imgui_init() {
 
 	ImGui_ImplGlfw_InitForOpenGL(this->display_window, true);
 	ImGui_ImplOpenGL3_Init();
+
+	//ImFont* def_font = io.Fonts->AddFontFromFileTTF("assets/fonts/CascadiaCode-jEZzj.ttf", 20.0f);
 }
 
 void interface::load_element_render_func(void(*func)(void)) {
@@ -64,7 +79,7 @@ void interface::main_content_space_setup() {
 	ImGuiWindowFlags window_flags = ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoBackground |
 		ImGuiWindowFlags_NoResize;
 
-	ImGui::SetNextWindowSize(ImVec2(window_width, window_height));
+	ImGui::SetNextWindowSize(ImVec2(defaults::window_width, defaults::window_height));
 	ImGui::SetNextWindowPos(ImVec2(0.0f, 0.0f));
 
 	ImGui::SetNextWindowFocus();

@@ -176,7 +176,7 @@ input_data_package user_key_tracker::gen_input_data_package() {
 
 
 void reference_string::init() {
-	this->ref_string = "program under now because when we come man do place go a it plan"; //default string for system test for now. generator added later
+	this->ref_string = "@ vui ve ngon nghe vui ve ngon nghe vui ve ngon nghe"; //default string for system test for now. generator added later
 	std::cout << ref_string << std::endl;
 
 	parse_word_starting_indices(0);
@@ -228,12 +228,12 @@ int reference_string::get_num_char_of_nth_word(int nth) {
 	return get_index_of_nth_word(nth + 1) - get_index_of_nth_word(nth) - 1;
 }
 
-bool input_validator::is_input_at_char_correct(int word_index, int char_index) {
-	if (word_index > input_validity.size()) return false;
+int input_validator::is_input_at_char_correct(int word_index, int char_index) {
+	if (word_index > input_validity.size()) return defaults::NEUTRAL;
 
 	std::vector<bool> requested_word = word_index == input_validity.size() ? curr_word_validity : input_validity.at(word_index);
 
-	if (char_index >= requested_word.size()) return false;
+	if (char_index >= requested_word.size()) return defaults::NEUTRAL;
 	return requested_word.at(char_index);
 }
 
@@ -381,6 +381,8 @@ void input_validator::handle_key_del() {
 void input_validator::handle_word_jump() {
 	if (curr_num_recorded_words > input_validity.size()) {
 		input_validity.push_back(curr_word_validity);
+
+		curr_word_validity.clear();
 	}
 	else if (curr_num_recorded_words < input_validity.size()) {
 		curr_word_validity = input_validity[input_validity.size() - 1];

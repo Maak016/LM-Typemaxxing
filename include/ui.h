@@ -9,8 +9,20 @@
 
 class interface {
 public:
-	int window_height = 720;
-	int window_width = 1280;
+	class defaults {
+	public:
+		static int window_height, window_width;
+
+		static float spacing_between_chars, spacing_between_words;
+
+		enum validity_values {
+			WRONG,
+			CORRECT,
+			NEUTRAL
+		};
+
+		static ImVec4 text_colors[3];
+	};
 
 	void init();
 
