@@ -23,7 +23,7 @@ void governor::init_core_api_components() {
 	core_api_objects.input_tracker_object.init();
 	core_api_objects.ref_str_object.init();
 	core_api_objects.input_checker_object.init(&core_api_objects.input_tracker_object, &core_api_objects.ref_str_object);
-	core_api_objects.perf_analyzer_object.init();
+	core_api_objects.perf_analyzer_object.init(&core_api_objects.input_checker_object);
 }
 
 void governor::app_update() {
@@ -37,12 +37,12 @@ void governor::update_core_api_components() {
 }
 
 void governor::app_shutdown() {
-	interface_object.shutdown();
 	shutdown_core_api_components();
+	interface_object.shutdown();
 }
 
 void governor::shutdown_core_api_components() {
-
+	core_api_objects.perf_analyzer_object.parse_and_print_summary();
 }
 
 void governor::governor_shutdown() {

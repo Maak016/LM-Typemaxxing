@@ -91,6 +91,15 @@ public:
 	int get_num_char_of_nth_word(int nth);
 };
 
+struct input_perf_variables {
+	int num_mistakes = 0;
+	int num_letters = 0;
+	int num_words = 0;
+
+	double start_time = 0;
+	double finish_time = 0;
+};
+
 class input_validator {
 private:
 	enum action_type { NEW_KEY, KEY_DEL, WORD_JUMP, NONE };
@@ -100,6 +109,9 @@ private:
 
 	std::vector<std::vector<bool>> input_validity;
 	std::vector<bool> curr_word_validity;
+
+	double session_start_time = 0;
+	int num_mistakes = 0;
 
 	bool is_new_input_received = false;
 
@@ -121,6 +133,8 @@ public:
 	void update();
 
 	int is_input_at_char_correct(int word_index, int char_index);
+
+	input_perf_variables get_data_for_perf_calc();
 private:
 	bool is_typing_done();
 
@@ -147,33 +161,28 @@ private:
 
 	void handle_key_del();
 	void handle_word_jump();
+
+	int get_total_num_letter_inputs();
+	int get_curr_num_word_inputs();
 };
 
 class performance_analyzer {
 public:
-	void init();
-
-	void record_mistake();
-	void record_letter();
-	void record_word();
+	void init(input_validator* perf_data_input);
 
 	void parse_summary();
-
+	void parse_calc_data();
 	void parse_wpm();
 	void parse_accuracy();
 
 	float get_wpm();
 	float get_accuracy();
 
+	void parse_and_print_summary();
+
 private:
-	enum performance_variable {
-		START_TIME = 0,
-		FINISH_TIME,
-		NUM_WORDS,
-		NUM_LETTERS,
-		NUM_MISTAKES,
-		NUM_PERF_PARAM
-	};
+	input_validator* perf_data_input = nullptr;
+	input_perf_variables calc_data;
 
 	enum performance_output_data {
 		WPM,
@@ -181,7 +190,6 @@ private:
 		NUM_PERF_DATA
 	};
 
-	int performance_variables[NUM_PERF_PARAM];
 	float performance_results[NUM_PERF_DATA];
 
 	float get_session_duration_in_min();

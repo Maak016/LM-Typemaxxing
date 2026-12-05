@@ -247,6 +247,7 @@ void input_validator::init(user_key_tracker* user_input_tracker, reference_strin
 	this->offset_of_current_word = 0;
 	this->current_char_in_word = 0;
 
+	this->session_start_time = glfwGetTime();
 }
 
 void input_validator::update() {
@@ -348,6 +349,8 @@ void input_validator::handle_new_key() {
 	else {
 		curr_word_validity.push_back(false);
 
+		num_mistakes++;
+
 		std::cout << ' ' << 0 << std::endl;
 	}
 }
@@ -366,12 +369,47 @@ bool input_validator::is_new_key_correct() {
 
 	return false;
 }
+
 bool input_validator::input_within_curr_word() {
 	if (current_char_in_word < ref_str->get_num_char_of_nth_word(curr_num_recorded_words)) {
 		return true;
 	}
 
 	return false;
+}
+
+input_perf_variables input_validator::get_data_for_perf_calc() {
+	input_perf_variables result;
+
+	result.num_mistakes = this->num_mistakes;
+	result.num_letters = this->get_total_num_letter_inputs();
+	result.num_words = this->get_curr_num_word_inputs();
+
+	result.start_time = this->session_start_time;
+	result.finish_time = glfwGetTime();
+
+	return result;
+}
+
+int input_validator::get_total_num_letter_inputs() {
+	int num_letters_in_curr_word = curr_word_validity.size();
+
+	int num_letters_in_prev_words = 0;
+	for (const auto& word : input_validity) {
+		num_letters_in_prev_words += word.size();
+	}
+
+	int num_spaces = (1 + input_validity.size()) - 1;
+
+	int starting_symbol = 1;
+
+	int result = num_letters_in_curr_word + num_letters_in_prev_words + num_spaces - starting_symbol;
+
+	return result;
+}
+
+int input_validator::get_curr_num_word_inputs() {
+	return input_validity.size();
 }
 
 void input_validator::handle_key_del() {
@@ -392,47 +430,35 @@ void input_validator::handle_word_jump() {
 }
 
 
-void performance_analyzer::init() {
+void performance_analyzer::init(input_validator* perf_data_input) {
 	for (int i = 0; i < NUM_PERF_DATA; i++) {
 		performance_results[i] = 0;
 	}
 
-	for (int i = 0; i < NUM_PERF_PARAM; i++) {
-		performance_variables[i] = 0;
-	}
-
-	performance_variables[START_TIME] = time(nullptr);
-	performance_variables[FINISH_TIME] = time(nullptr);
-}
-
-void performance_analyzer::record_mistake() {
-	performance_variables[NUM_MISTAKES]++;
-}
-
-void performance_analyzer::record_letter() {
-	performance_variables[NUM_LETTERS]++;
-}
-
-void performance_analyzer::record_word() {
-	performance_variables[NUM_WORDS]++;
+	this->perf_data_input = perf_data_input;
 }
 
 void performance_analyzer::parse_summary() {
+	parse_calc_data();
 	parse_wpm();
 	parse_accuracy();
+}
+
+void performance_analyzer::parse_calc_data() {
+	this->calc_data = perf_data_input->get_data_for_perf_calc();
 }
 
 void performance_analyzer::parse_wpm() {
 	float num_minutes_in_session = get_session_duration_in_min();
 
-	performance_results[WPM] = performance_variables[NUM_WORDS] / num_minutes_in_session;
+	performance_results[WPM] = calc_data.num_words / num_minutes_in_session;
 }
 
 void performance_analyzer::parse_accuracy() {
-	float num_mistakes_float = static_cast<float>(performance_variables[NUM_MISTAKES]);
-	float num_letters_float = static_cast<float>(performance_variables[NUM_LETTERS]);
+	float num_mistakes_float = static_cast<float>(calc_data.num_mistakes);
+	float num_letters_float = static_cast<float>(calc_data.num_letters);
 
-	performance_results[ACCURACY] = 1 - (num_mistakes_float / num_letters_float);
+	performance_results[ACCURACY] = (1 - (num_mistakes_float / num_letters_float)) * 100.0f;
 }
 
 float performance_analyzer::get_wpm() {
@@ -444,6 +470,16 @@ float performance_analyzer::get_accuracy() {
 }
 
 float performance_analyzer::get_session_duration_in_min() {
-	int num_seconds_in_session = performance_variables[FINISH_TIME] - performance_variables[START_TIME];
+	double num_seconds_in_session = calc_data.finish_time - calc_data.start_time;
+
 	return static_cast<float>(num_seconds_in_session) / 60.0f;
+}
+
+void performance_analyzer::parse_and_print_summary() {
+	parse_summary();
+
+	std::cout << "Duration: " << calc_data.finish_time - calc_data.start_time << std::endl;
+	std::cout << "Words: " << calc_data.num_words << '|' << "Inputs: " << calc_data.num_letters << std::endl;
+	std::cout << "WPM: " << get_wpm() << std::endl;
+	std::cout << "Accuracy: " << get_accuracy() << std::endl;
 }
