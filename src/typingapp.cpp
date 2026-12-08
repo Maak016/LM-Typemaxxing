@@ -401,9 +401,9 @@ int input_validator::get_total_num_letter_inputs() {
 
 	int num_spaces = (1 + input_validity.size()) - 1;
 
-	int starting_symbol = 1;
+	int uncounted_starting_symbol = input_validity[0].size() + 1;
 
-	int result = num_letters_in_curr_word + num_letters_in_prev_words + num_spaces - starting_symbol;
+	int result = num_letters_in_curr_word + num_letters_in_prev_words + num_spaces - uncounted_starting_symbol;
 
 	return result;
 }
@@ -473,6 +473,18 @@ float performance_analyzer::get_session_duration_in_min() {
 	double num_seconds_in_session = calc_data.finish_time - calc_data.start_time;
 
 	return static_cast<float>(num_seconds_in_session) / 60.0f;
+}
+
+performance_output performance_analyzer::get_perf_output_struct() {
+	performance_output result;
+
+	result.accuracy = get_accuracy();
+	result.wpm = get_wpm();
+	result.num_letters = calc_data.num_letters;
+	result.num_words = calc_data.num_words;
+	result.session_duration = calc_data.finish_time - calc_data.start_time;
+
+	return result;
 }
 
 void performance_analyzer::parse_and_print_summary() {

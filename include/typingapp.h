@@ -166,6 +166,14 @@ private:
 	int get_curr_num_word_inputs();
 };
 
+struct performance_output {
+	float wpm;
+	float accuracy;
+	int num_words;
+	int num_letters;
+	float session_duration;
+};
+
 class performance_analyzer {
 public:
 	void init(input_validator* perf_data_input);
@@ -177,6 +185,9 @@ public:
 
 	float get_wpm();
 	float get_accuracy();
+	float get_session_duration();
+
+	performance_output get_perf_output_struct();
 
 	void parse_and_print_summary();
 

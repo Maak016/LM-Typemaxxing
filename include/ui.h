@@ -13,6 +13,8 @@ public:
 	public:
 		static int window_height, window_width;
 
+		static float font_scale_for_main_cont;
+
 		static float spacing_between_chars, spacing_between_words;
 
 		enum validity_values {
@@ -31,6 +33,7 @@ public:
 	void update();
 
 	bool glfw_window_should_close();
+	bool detect_finish_key_combination();
 
 	void shutdown();
 

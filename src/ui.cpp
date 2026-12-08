@@ -1,7 +1,9 @@
 #include "ui.h"
 
-int interface::defaults::window_height = 720;
-int interface::defaults::window_width = 1280;
+int interface::defaults::window_height = 360;
+int interface::defaults::window_width = 1150;
+
+float interface::defaults::font_scale_for_main_cont = 1.5f;
 
 ImVec4 color_correct = ImVec4(0.0f, 1.0f, 0.0f, 1.0f);
 ImVec4 color_wrong = ImVec4(1.0f, 0.0f, 0.0f, 1.0f);
@@ -25,7 +27,7 @@ void interface::opengl_glfw_init() {
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
 
-	this->display_window = glfwCreateWindow(1280, 720, "typing_test_yes", nullptr, nullptr);
+	this->display_window = glfwCreateWindow(defaults::window_width, defaults::window_height, "typing_test_yes", nullptr, nullptr);
 	if (!display_window) return;
 
 	glfwMakeContextCurrent(display_window);
@@ -115,6 +117,14 @@ void interface::imgui_shutdown() {
 
 bool interface::glfw_window_should_close() {
 	return glfwWindowShouldClose(this->display_window);
+}
+
+bool interface::detect_finish_key_combination() {
+	if (glfwGetKey(display_window, GLFW_KEY_LEFT_SHIFT) && glfwGetKey(display_window, GLFW_KEY_ENTER)) {
+		return true;
+	}
+
+	return false;
 }
 
 GLFWwindow* interface::get_display_window_ptr() {
