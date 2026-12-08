@@ -55,6 +55,8 @@ std::map<char, int> glfw_input_wrapper::key_char_association =
 };
 
 void glfw_input_wrapper::glfw_key_callback(GLFWwindow* window, int key, int scancode, int action, int mods) {
+	if (action != GLFW_PRESS) return;
+
 	glfw_input_wrapper::latest_keystroke = key;
 	glfw_input_wrapper::time_of_last_stroke = glfwGetTime();
 }
@@ -137,7 +139,7 @@ void user_key_tracker::record_current_word() {
 bool user_key_tracker::is_new_key_recorded() {
 	if (recorded_keystrokes.empty()) return true;
 
-	if (glfw_input_wrapper::get_time_of_last_recorded_key() - time_of_last_stroke <= 0.15f 
+	if (glfw_input_wrapper::get_time_of_last_recorded_key() == time_of_last_stroke 
 	&& glfw_input_wrapper::get_latest_recorded_keystroke() == recorded_keystrokes[recorded_keystrokes.size() - 1]) return false;
 	return true;
 }
