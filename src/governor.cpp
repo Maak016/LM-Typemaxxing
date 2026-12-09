@@ -7,6 +7,7 @@ bool governor::is_closing_command_true() {
 }
 
 void governor::governor_init() {
+	srand(time(nullptr));
 	def_gov_obj_for_gui_func = this;
 }
 

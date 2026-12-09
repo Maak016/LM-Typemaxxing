@@ -177,11 +177,54 @@ input_data_package user_key_tracker::gen_input_data_package() {
 }
 
 
+string_generator::string_generator() {
+	parse_database_raw();
+	parse_wordlist_from_database();
+}
+
+void string_generator::parse_database_raw() {
+	raw_database_data = string_util::read_file("assets/word_database.txt");
+}
+
+void string_generator::parse_wordlist_from_database() {
+	int ref_index = 0;
+	std::string curr_word = "";
+
+	while (string_util::read_until_newl_continual(raw_database_data, curr_word, ref_index)) {
+		words_from_database.push_back(curr_word);
+	}
+
+	std::cout << "num words so far: " << words_from_database.size() << std::endl;
+}
+
+std::string string_generator::get_random_string(int num_words) {
+	std::string result = "";
+
+	for (int i = 0; i < num_words; i++) {
+		result = result + ' ';
+
+		int rand_idx = int_util::get_random(0, words_from_database.size() - 1);
+
+		result = result + words_from_database.at(rand_idx);
+	}
+
+	return result;
+}
+
+
 void reference_string::init() {
-	this->ref_string = "@ vui ve ngon nghe vui ve ngon nghe vui ve ngon nghe"; //default string for system test for now. generator added later
+	this->ref_string = get_random_ref_str();
 	std::cout << ref_string << std::endl;
 
 	parse_word_starting_indices(0);
+}
+
+std::string reference_string::get_random_ref_str() {
+	std::string result = "@";
+
+	result = result + string_gen.get_random_string(10);
+
+	return result;
 }
 
 void reference_string::parse_word_starting_indices(int start_idx) {

@@ -72,13 +72,30 @@ private:
 	void fall_back_to_prev_char();
 };
 
+class string_generator {
+private:
+	std::string raw_database_data;
+	std::vector<std::string> words_from_database;
+
+	void parse_database_raw();
+	void parse_wordlist_from_database();
+
+public:
+	string_generator();
+
+	std::string get_random_string(int num_words);
+};
+
 class reference_string {
 private:
 	std::string ref_string;
 
 	std::vector<int> word_starting_indices;
 
+	string_generator string_gen;
+
 	void parse_word_starting_indices(int start_idx);
+	std::string get_random_ref_str();
 public:
 	void init();
 
