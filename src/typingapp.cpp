@@ -82,6 +82,7 @@ int glfw_input_wrapper::get_keycode_from_char(char c) {
 void user_key_tracker::init() {
 	recorded_keystrokes = {};
 	latest_input_accessed = false;
+	typing_initiated = false;
 	time_of_last_stroke = glfwGetTime();
 }
 
@@ -91,10 +92,19 @@ void user_key_tracker::record_user_input() {
 	int recorded_keystroke = glfw_input_wrapper::get_latest_recorded_keystroke();
 	if (!user_key_tracker::is_stroke_valid(recorded_keystroke)) return;
 
+	if (!typing_initiated) initiate_on_spacebar(recorded_keystroke);
+
 	acknowledge_keystroke(recorded_keystroke);
 	input_to_current_word(recorded_keystroke);
 
 	clear_key_access_record();
+}
+
+void user_key_tracker::initiate_on_spacebar(int keystroke) {
+	if (keystroke != GLFW_KEY_SPACE) return;
+
+	typing_initiated = true;
+	session_start_time = glfwGetTime();
 }
 
 void user_key_tracker::acknowledge_keystroke(int recorded_keystroke) {
@@ -123,6 +133,8 @@ void user_key_tracker::input_to_current_word(int recorded_keystroke) {
 }
 
 void user_key_tracker::fall_back_to_prev_word() {
+	if (recorded_words.empty()) return;
+
 	current_word = recorded_words[recorded_words.size() - 1];
 	recorded_words.pop_back();
 }
@@ -174,6 +186,10 @@ input_data_package user_key_tracker::gen_input_data_package() {
 	result.latest_input_in_word = current_word.empty() ? -1 : current_word[current_word.size() - 1];
 
 	return result;
+}
+
+double user_key_tracker::get_session_start_time() {
+	return this->session_start_time;
 }
 
 
@@ -291,8 +307,6 @@ void input_validator::init(user_key_tracker* user_input_tracker, reference_strin
 	this->input_validity = {};
 	this->offset_of_current_word = 0;
 	this->current_char_in_word = 0;
-
-	this->session_start_time = glfwGetTime();
 }
 
 void input_validator::update() {
@@ -430,7 +444,7 @@ input_perf_variables input_validator::get_data_for_perf_calc() {
 	result.num_letters = this->get_total_num_letter_inputs();
 	result.num_words = this->get_curr_num_word_inputs();
 
-	result.start_time = this->session_start_time;
+	result.start_time = this->user_input_tracker->get_session_start_time();
 	result.finish_time = glfwGetTime();
 
 	return result;
@@ -514,7 +528,6 @@ void performance_analyzer::parse_accuracy() {
 }
 
 bool performance_analyzer::is_calc_data_invalid() {
-	if (calc_data.num_mistakes <= 0) return true;
 	if (calc_data.num_letters <= 0) return true;
 	if (calc_data.num_words <= 0) return true;
 	if (calc_data.start_time <= 0) return true;

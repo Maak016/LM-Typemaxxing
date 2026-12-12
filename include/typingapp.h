@@ -45,6 +45,9 @@ private:
 
 	std::vector<int> current_word;
 	
+	double session_start_time = 0;
+	bool typing_initiated = false;
+
 	bool latest_input_accessed = false;
 
 	float time_of_last_stroke = 0;
@@ -65,7 +68,11 @@ public:
 
 	bool get_latest_new_input(input_data_package* output);
 
+	double get_session_start_time();
+
 private:
+	void initiate_on_spacebar(int keystroke);
+
 	static bool is_stroke_valid(int keystroke);
 
 	void fall_back_to_prev_word();
@@ -127,7 +134,6 @@ private:
 	std::vector<std::vector<bool>> input_validity;
 	std::vector<bool> curr_word_validity;
 
-	double session_start_time = 0;
 	int num_mistakes = 0;
 
 	bool is_new_input_received = false;
