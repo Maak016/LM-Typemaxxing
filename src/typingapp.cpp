@@ -474,6 +474,8 @@ int input_validator::get_curr_num_word_inputs() {
 }
 
 void input_validator::handle_key_del() {
+	if (curr_word_validity.empty()) return;
+
 	curr_word_validity.pop_back();
 }
 
@@ -483,7 +485,7 @@ void input_validator::handle_word_jump() {
 
 		curr_word_validity.clear();
 	}
-	else if (curr_num_recorded_words < input_validity.size()) {
+	else if (curr_num_recorded_words < input_validity.size() && !input_validity.empty()) {
 		curr_word_validity = input_validity[input_validity.size() - 1];
 
 		input_validity.pop_back();
