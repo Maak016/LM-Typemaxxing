@@ -5,7 +5,7 @@ to
 a
 in
 that
-I
+i
 he
 it
 was
@@ -100,7 +100,7 @@ should
 where
 how
 must
-Mr
+mr
 much
 come
 here
@@ -180,7 +180,7 @@ saw
 father
 got
 look
-Mrs
+mrs
 also
 part
 far
@@ -237,7 +237,7 @@ quite
 hands
 among
 best
-I'm
+i'm
 almost
 however
 want
@@ -280,7 +280,7 @@ brought
 lady
 given
 used
-John
+john
 till
 stood
 present
@@ -303,7 +303,7 @@ thou
 power
 above
 anything
-I'll
+i'll
 cannot
 open
 friend
@@ -373,7 +373,7 @@ means
 whether
 coming
 lost
-English
+english
 held
 story
 hard
@@ -385,7 +385,7 @@ either
 really
 number
 itself
-St
+st
 didn't
 short
 care
@@ -418,7 +418,7 @@ soul
 thee
 kept
 twenty
-England
+england
 strong
 reason
 question
@@ -435,7 +435,7 @@ rose
 truth
 school
 show
-I've
+i've
 street
 following
 evening
@@ -447,7 +447,7 @@ arms
 early
 suddenly
 able
-American
+american
 person
 free
 later
@@ -495,11 +495,11 @@ interest
 strange
 age
 party
-French
+french
 doubt
 comes
 fair
-London
+london
 blue
 tree
 toward
@@ -566,10 +566,10 @@ added
 further
 wanted
 continued
-Tom
+tom
 window
 position
-York
+york
 appeared
 force
 except
@@ -602,14 +602,14 @@ sleep
 opened
 daughter
 chief
-Dr
+dr
 natural
 died
 forth
 pass
 lived
-Mary
-George
+mary
+george
 placed
 saying
 grey
@@ -691,9 +691,9 @@ duty
 works
 wide
 strength
-France
+france
 future
-William
+william
 important
 summer
 wrong
@@ -730,7 +730,7 @@ latter
 page
 modern
 laughed
-I'd
+i'd
 follow
 quickly
 east
@@ -746,7 +746,7 @@ beginning
 parts
 cross
 piece
-Henry
+henry
 plain
 built
 simple
@@ -756,7 +756,7 @@ board
 quiet
 hot
 thoughts
-British
+british
 tears
 carry
 flowers
@@ -787,8 +787,8 @@ opinion
 wouldn't
 remained
 besides
-Peter
-German
+peter
+german
 em
 isn't
 covered
@@ -805,8 +805,8 @@ afternoon
 youth
 aunt
 camp
-David
-Indian
+david
+indian
 cry
 fresh
 experience
@@ -820,7 +820,7 @@ impossible
 footnote
 middle
 system
-Christ
+christ
 sit
 appearance
 shot
@@ -834,7 +834,7 @@ presence
 finally
 generally
 direction
-James
+james
 march
 condition
 language
@@ -851,7 +851,7 @@ appear
 perfect
 step
 leaving
-Charles
+charles
 corner
 news
 christian
@@ -896,7 +896,7 @@ tone
 golden
 breath
 expected
-America
+america
 greatest
 warm
 turning
@@ -917,7 +917,7 @@ lie
 killed
 changed
 spot
-Paris
+paris
 speaking
 royal
 dress
@@ -976,7 +976,7 @@ formed
 begin
 yellow
 forest
-Greek
+greek
 passing
 due
 notice

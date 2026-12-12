@@ -437,6 +437,8 @@ input_perf_variables input_validator::get_data_for_perf_calc() {
 }
 
 int input_validator::get_total_num_letter_inputs() {
+	if (input_validity.empty()) return 0;
+
 	int num_letters_in_curr_word = curr_word_validity.size();
 
 	int num_letters_in_prev_words = 0;
@@ -500,10 +502,25 @@ void performance_analyzer::parse_wpm() {
 }
 
 void performance_analyzer::parse_accuracy() {
+	if (is_calc_data_invalid()) {
+		performance_results[ACCURACY] = 0;
+		return;
+	}
+
 	float num_mistakes_float = static_cast<float>(calc_data.num_mistakes);
 	float num_letters_float = static_cast<float>(calc_data.num_letters);
 
 	performance_results[ACCURACY] = (1 - (num_mistakes_float / num_letters_float)) * 100.0f;
+}
+
+bool performance_analyzer::is_calc_data_invalid() {
+	if (calc_data.num_mistakes <= 0) return true;
+	if (calc_data.num_letters <= 0) return true;
+	if (calc_data.num_words <= 0) return true;
+	if (calc_data.start_time <= 0) return true;
+	if (calc_data.finish_time <= 0) return true;
+
+	return false;
 }
 
 float performance_analyzer::get_wpm() {

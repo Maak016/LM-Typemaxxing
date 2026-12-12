@@ -221,4 +221,6 @@ private:
 	float performance_results[NUM_PERF_DATA];
 
 	float get_session_duration_in_min();
+
+	bool is_calc_data_invalid();
 };

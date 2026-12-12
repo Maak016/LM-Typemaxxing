@@ -27,7 +27,7 @@ void interface::opengl_glfw_init() {
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
 
-	this->display_window = glfwCreateWindow(defaults::window_width, defaults::window_height, "typing_test_yes", nullptr, nullptr);
+	this->display_window = glfwCreateWindow(defaults::window_width, defaults::window_height, "LM Typemaxxing", nullptr, nullptr);
 	if (!display_window) return;
 
 	glfwMakeContextCurrent(display_window);
