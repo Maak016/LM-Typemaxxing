@@ -30,6 +30,8 @@ void governor::init_core_api_components() {
 void governor::app_update() {
 	interface_object.update();
 	update_core_api_components();
+
+	restart_on_command();
 }
 
 void governor::update_core_api_components() {
@@ -44,12 +46,16 @@ void governor::update_core_api_components() {
 bool governor::core_api_stop_command() {
 	if (core_api_stopped) return true;
 
-	if (interface_object.detect_finish_key_combination()) {
+	if (interface_object.detect_finish_key_combination() || core_api_objects.input_checker_object.is_typing_done()) {
 		core_api_stopped = true;
 		return true;
 	}
 
 	return false;
+}
+
+void governor::restart_on_command() {
+	if (app_restart_command) governor::restart();
 }
 
 void governor::app_shutdown() {
@@ -90,6 +96,18 @@ void governor::gui_element_func() {
 
 		def_gov_obj_for_gui_func->display_perf_results();
 	}
+
+	def_gov_obj_for_gui_func->app_restart_command = ImGui::Button("Restart");
+}
+
+void governor::restart() {
+	governor::def_gov_obj_for_gui_func->app_shutdown();
+	governor::def_gov_obj_for_gui_func->governor_shutdown();
+
+	*governor::def_gov_obj_for_gui_func = governor();
+
+	governor::def_gov_obj_for_gui_func->governor_init();
+	governor::def_gov_obj_for_gui_func->app_init();
 }
 
 void governor::gui_render_word(int word_index) {

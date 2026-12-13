@@ -326,6 +326,10 @@ void input_validator::update() {
 }
 
 bool input_validator::is_typing_done() {
+	int total_words_input = input_validity.size();
+
+	if (total_words_input >= ref_str->get_total_num_words()) return true;
+
 	return false;
 }
 
@@ -470,7 +474,7 @@ int input_validator::get_total_num_letter_inputs() {
 }
 
 int input_validator::get_curr_num_word_inputs() {
-	return input_validity.size();
+	return input_validity.size() - 1;
 }
 
 void input_validator::handle_key_del() {

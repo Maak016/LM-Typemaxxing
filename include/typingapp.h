@@ -158,9 +158,9 @@ public:
 	int is_input_at_char_correct(int word_index, int char_index);
 
 	input_perf_variables get_data_for_perf_calc();
-private:
-	bool is_typing_done();
 
+	bool is_typing_done();
+private:
 	void reset_input_data_buf();
 
 	void parse_latest_new_input();

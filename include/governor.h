@@ -19,10 +19,14 @@ private:
 	bool core_api_stopped = false;
 	bool core_api_shutdown = false;		//To ensure shutdown function only runs once when core_api_stopped
 
+	bool app_restart_command = false;
+
 	void init_core_api_components();
 
 	void update_core_api_components();
 	bool core_api_stop_command();
+
+	void restart_on_command();
 
 	void shutdown_core_api_components();
 
@@ -48,4 +52,6 @@ public:
 	void app_shutdown();
 
 	void governor_shutdown();
+
+	static void restart();
 };
